@@ -78,6 +78,20 @@ CREATE TABLE vagas (
                        updated_at      TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE candidaturas (
+                              id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                              vaga_id         UUID NOT NULL REFERENCES vagas(id),
+                              prestador_id    UUID NOT NULL REFERENCES prestadores(id),
+                              status          VARCHAR(20) NOT NULL DEFAULT 'PENDENTE'
+                                  CHECK (status IN ('PENDENTE', 'ACEITA', 'RECUSADA')),
+                              created_at      TIMESTAMP NOT NULL DEFAULT NOW(),
+                              updated_at      TIMESTAMP NOT NULL DEFAULT NOW(),
+                              CONSTRAINT uk_candidaturas_vaga_prestador UNIQUE (vaga_id, prestador_id)
+);
+
+CREATE INDEX idx_candidaturas_prestador_id ON candidaturas(prestador_id);
+
+
 -- =========================================================
 -- ÍNDICES DE APOIO
 -- =========================================================
