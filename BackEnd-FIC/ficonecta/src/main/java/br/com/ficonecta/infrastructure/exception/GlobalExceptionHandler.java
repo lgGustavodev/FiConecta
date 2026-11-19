@@ -71,4 +71,14 @@ public class GlobalExceptionHandler {
         return montarResposta(HttpStatus.CONFLICT, ex.getMessage());
     }
 
+    @ExceptionHandler(VagaIndisponivelException.class)
+    public ResponseEntity<ErrorResponse> handleVagaIndisponivel(VagaIndisponivelException ex) {
+        return montarResposta(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(JaCandidatouException.class)
+    public ResponseEntity<ErrorResponse> handleJaCandidatou(JaCandidatouException ex) {
+        return montarResposta(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
 }

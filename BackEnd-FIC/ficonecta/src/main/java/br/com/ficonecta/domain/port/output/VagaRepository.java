@@ -27,6 +27,8 @@ public interface VagaRepository {
 
     Optional<Vaga> findByIdAndEmpresaId(UUID id, UUID empresaId);
 
+    Optional<Vaga> findById(UUID id);
+
     int alterarStatusDeVagasAnterioresA(StatusVaga statusAtual, StatusVaga novoStatus,
                                         LocalDate data, LocalDateTime agora);
 }
